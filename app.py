@@ -9,7 +9,7 @@ import streamlit as st
 
 import extract
 import rules
-from evaluation import run_eval
+import run_eval
 
 MAX_AI_CALLS = 20  # per visit: a hard cost limit
 SAMPLES = {
