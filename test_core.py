@@ -2,10 +2,10 @@
 import json, pathlib, sys
 from datetime import date
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import extract, rules
-from evaluation import run_eval
+import run_eval
 from streamlit.testing.v1 import AppTest
 
 TODAY = date(2026, 12, 8)
