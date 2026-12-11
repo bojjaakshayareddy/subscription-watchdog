@@ -87,3 +87,12 @@ def test_duplicates_and_past_dates_are_refused():
 
 def test_accuracy_set_has_no_wrong_values_without_ai():
     assert run_eval.summary(run_eval.run())["stop"] is False
+
+
+def test_ai_that_quotes_the_start_date_as_charge_date_is_handled():
+    email = "Welcome to LingoLeap. Your 7-day free trial started on December 10, 2026. Then it is $12.99 per month."
+    raw = {"is_subscription": True, "service": "LingoLeap", "price_quote": "$12.99", "cycle": "monthly",
+           "charge_date_quote": "December 10, 2026", "start_date_quote": "December 10, 2026",
+           "trial_quote": "7-day"}
+    result, reader, _ = extract.read_email(email, "key", post=fake_model(raw))
+    assert reader == "AI" and result["charge_date"] == date(2026, 12, 17)
